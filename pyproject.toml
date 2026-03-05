@@ -1,0 +1,32 @@
+﻿[build-system]
+requires = ["hatchling>=1.24.0"]
+build-backend = "hatchling.build"
+
+[project]
+name = "job-hunter"
+version = "0.1.0"
+description = "LangGraph pet project for job matching and tailored application generation"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+  "langgraph>=0.6.0",
+  "langchain>=0.3.0",
+  "langchain-openai>=0.2.0",
+  "langchain-gigachat>=0.3.12",
+  "python-dotenv>=1.0.1",
+  "pydantic>=2.10.0",
+]
+
+[project.optional-dependencies]
+dev = [
+  "pytest>=8.3.0",
+  "pytest-cov>=6.0.0",
+]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
+addopts = "-q"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/job_hunter"]
